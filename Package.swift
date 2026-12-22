@@ -772,10 +772,11 @@ let occtTarget: Target =
         // URL-resolving consumers silently keep the previous kernel while local sibling builds get the
         // new one.
         // Remote binary xcframework for native platforms
+        // letCAD fork, 2026-12-23: the same file, hosted in this repository (see LETCAD.md)
         : .binaryTarget(
             name: "OCCT",
             url:
-                "https://github.com/SecondMouseAU/OCCTSwift/releases/download/kernel-8.0.2-c2/OCCT.xcframework.zip",
+                "https://github.com/letCAD/OCCTSwift/releases/download/kernel-8.0.2-c2/OCCT.xcframework.zip",
             checksum: "0a01bb7911c2d8a3626af28f813a4d328fadb734e71d0f02f4e6280712d121a0"
         )
 

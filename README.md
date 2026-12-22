@@ -1,5 +1,7 @@
 # OCCTSwift
 
+> **This is letCAD's frozen copy of OCCTSwift 4.0.2.** It keeps the version letCAD uses available, and isn't developed here. For everything else, use the original: [SecondMouseAU/OCCTSwift](https://github.com/SecondMouseAU/OCCTSwift). What differs is in [LETCAD.md](LETCAD.md).
+
 [![Swift](https://img.shields.io/endpoint?url=https%3A%2F%2Fswiftpackageindex.com%2Fapi%2Fpackages%2FSecondMouseAU%2FOCCTSwift%2Fbadge%3Ftype%3Dswift-versions)](https://swiftpackageindex.com/SecondMouseAU/OCCTSwift)
 [![Platforms](https://img.shields.io/endpoint?url=https%3A%2F%2Fswiftpackageindex.com%2Fapi%2Fpackages%2FSecondMouseAU%2FOCCTSwift%2Fbadge%3Ftype%3Dplatforms)](https://swiftpackageindex.com/SecondMouseAU/OCCTSwift)
 [![License](https://img.shields.io/badge/license-LGPL--2.1-blue)](LICENSE)
