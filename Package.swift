@@ -98,7 +98,7 @@ let occtTarget: Target =
                 name: "OCCT",
                 url:
                     "https://github.com/letCAD/OCCTSwift/releases/download/kernel-8.0.2-c2/OCCT-linux.artifactbundle.zip",
-                checksum: "@CHECKSUM@"
+                checksum: "e9d9c7f61eecf1167f46d1a0cb72fd3200ef89f232cc782222248f60705ba489"
             )
     : useLocalXCFramework
         // Local xcframework for native development
