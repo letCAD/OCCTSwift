@@ -19,7 +19,7 @@ extension String {
     /// On Apple this *is* `String(format:)`. On wasm it goes through the C library's `vsnprintf`,
     /// which is where Foundation's implementation ends up too, so the bytes match.
     public init(cFormat format: String, _ arguments: CVarArg...) {
-        #if canImport(FoundationEssentials)
+        #if os(WASI)
             // Measure first, then format: C99 has `vsnprintf` return the length it WOULD have
             // written and write nothing when the buffer is null and the size zero, so the second
             // call cannot truncate. A fixed buffer would have been large enough for every call
@@ -44,7 +44,7 @@ extension String {
 
     /// `replacingOccurrences(of:with:)` for a literal needle.
     public func replacingLiteral(_ needle: String, with replacement: String) -> String {
-        #if canImport(FoundationEssentials)
+        #if os(WASI)
             guard !needle.isEmpty else { return self }
             var result = ""
             var rest = Substring(self)
@@ -69,7 +69,7 @@ extension StringProtocol {
     /// Named for what it does rather than taking a character set, because `CharacterSet` is not
     /// available on the wasm path and every call site in this package passes `.whitespaces`.
     public func trimmingWhitespace() -> String {
-        #if canImport(FoundationEssentials)
+        #if os(WASI)
             guard let first = self.firstIndex(where: { !$0.isWhitespace }),
                 let last = self.lastIndex(where: { !$0.isWhitespace })
             else { return "" }
@@ -96,7 +96,7 @@ extension Error {
     /// itself produces for a Swift error that does not conform to `LocalizedError`, which is what
     /// every error reaching these call sites is.
     public var exportDescription: String {
-        #if canImport(FoundationEssentials)
+        #if os(WASI)
             return String(describing: self)
         #else
             return localizedDescription

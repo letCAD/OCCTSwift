@@ -29,7 +29,7 @@
 // which is why every .mm in this target had already compiled clean.
 #include <stdbool.h>
 
-#if !defined(__wasi__)
+#if defined(__APPLE__)
   #import <Foundation/Foundation.h>
 #endif
 

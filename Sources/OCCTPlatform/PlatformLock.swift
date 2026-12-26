@@ -1,4 +1,4 @@
-#if canImport(FoundationEssentials)
+#if os(WASI)
     import FoundationEssentials
 #else
     import Foundation
@@ -15,13 +15,13 @@
 /// the wasm build cannot import full `Foundation`: doing so in even one linked file pulls
 /// Foundation's internationalisation data back into the module, which is about 10 MB brotli and the
 /// whole point of #2761.
-#if canImport(FoundationEssentials)
+#if os(WASI)
     public typealias PlatformLock = SingleThreadedLock
 #else
     public typealias PlatformLock = NSLock
 #endif
 
-#if canImport(FoundationEssentials)
+#if os(WASI)
 
     /// A no-op lock for single-threaded wasm.
     ///

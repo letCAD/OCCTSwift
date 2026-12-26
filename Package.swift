@@ -47,6 +47,17 @@ let useLocalXCFramework: Bool = {
         atPath: occtPackageDir + "/Libraries/OCCT.xcframework/Info.plist")
 }()
 
+// letCAD's addition: Linux, where OpenCascade is a static library in an artifact bundle, which SwiftPM reads since Swift 6.2.
+// It has the same version and patches as the xcframework: Scripts/build-occt-linux.sh. A bundle built here is used instead
+// of the download, as with the xcframework.
+#if os(Linux)
+let isLinux = !isWASI
+#else
+let isLinux = false
+#endif
+let useLocalLinuxBundle = isLinux && FileManager.default.fileExists(
+    atPath: occtPackageDir + "/Libraries/OCCT-linux.artifactbundle/info.json")
+
 // OCCT V8.0.2 plus the fifty-one carried patches are documented in Scripts/patches/README.md
 // (patch list, verification status, and CI coverage gaps for maintainers).
 let occtTarget: Target =
@@ -80,6 +91,15 @@ let occtTarget: Target =
             .linkedLibrary("OCCT-wasm")
         ]
     )
+    : isLinux
+        ? useLocalLinuxBundle
+            ? .binaryTarget(name: "OCCT", path: "Libraries/OCCT-linux.artifactbundle")
+            : .binaryTarget(
+                name: "OCCT",
+                url:
+                    "https://github.com/letCAD/OCCTSwift/releases/download/kernel-8.0.2-c2/OCCT-linux.artifactbundle.zip",
+                checksum: "e9d9c7f61eecf1167f46d1a0cb72fd3200ef89f232cc782222248f60705ba489"
+            )
     : useLocalXCFramework
         // Local xcframework for native development
         ? .binaryTarget(
@@ -919,6 +939,28 @@ let occtBridgeTarget: Target =
                     // which wasi-libc declares and does not define (docs/WASI_GUARD_SITES.md). The
                     // define is deliberately absent above; the library is what the link needs.
                     .linkedLibrary("wasi-emulated-getpid"),
+                ]
+            )
+            // Linux: SwiftPM compiles no .mm there, so each file in Sources/OCCTBridge/linux includes one from src. They
+            // are plain C++, as the WASI note above says. The headers come from the artifact bundle.
+            : isLinux
+            ? .target(
+                name: "OCCTBridge",
+                dependencies: ["OCCT"],
+                path: "Sources/OCCTBridge",
+                exclude: ["src"],
+                sources: ["linux"],
+                publicHeadersPath: "include",
+                cxxSettings: [
+                    .headerSearchPath("src"),
+                    .define("OCCT_AVAILABLE", to: "1"),
+                    .define("OCCT_NO_DEPRECATED"),
+                ],
+                linkerSettings: [
+                    .linkedLibrary("stdc++"),
+                    .linkedLibrary("m"),
+                    .linkedLibrary("dl"),
+                    .linkedLibrary("pthread"),
                 ]
             )
             // Native platforms: source build with XCFramework header search paths

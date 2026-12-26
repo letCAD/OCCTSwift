@@ -14,7 +14,7 @@
 //
 //  If that ever changes, this is the single file to revisit.
 
-#if canImport(FoundationEssentials)
+#if os(WASI)
     // The wasm build. FoundationEssentials leaves out Foundation's internationalisation data, which
     // is about 10 MB brotli of the module and nothing in this package uses. #2761 has the
     // measurements. The saving is ALL OR NOTHING PER LINKED MODULE, so a single file importing full
@@ -22,6 +22,10 @@
     @_exported import FoundationEssentials
 #else
     @_exported import Foundation
+    #if os(Linux)
+        // Foundation brings Dispatch with it on Apple platforms, and not here
+        @_exported import Dispatch
+    #endif
 #endif
 
 // The platform C library, for the `free`, `sin`, `cos`, `sqrt`, `hypot` and `atan2` this package
